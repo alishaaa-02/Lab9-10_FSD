@@ -1,69 +1,275 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-gray-100">
+
+      {/* Navbar */}
+      <nav className="bg-blue-950 px-5 py-4 text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+
+          <h1 className="text-xl font-bold sm:text-2xl">
+            ✈️ SkyTrack
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <div className="flex gap-4 text-sm sm:gap-6 sm:text-base">
+
+            <Link
+              href="/"
+              className="hover:text-blue-300"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Home
+            </Link>
+
+            <Link
+              href="/backend"
+              className="hover:text-blue-300"
             >
-              Learning
-            </a>{" "}
-            center.
+              Backend
+            </Link>
+
+            <Link
+              href="/frontend"
+              className="hover:text-blue-300"
+            >
+              Frontend
+            </Link>
+
+          </div>
+
+        </div>
+      </nav>
+
+
+      {/* Hero Section */}
+      <section className="relative">
+
+        <img
+          src="/images/airplane.jpg"
+          alt="Aircraft flying"
+          className="h-[450px] w-full object-cover"
+        />
+
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-black/50"></div>
+
+        {/* Hero text */}
+        <div className="absolute inset-0 flex items-center justify-center px-5 text-center text-white">
+
+          <div>
+
+            <p className="mb-3 text-lg font-medium text-blue-200">
+              WELCOME TO
+            </p>
+
+            <h2 className="text-4xl font-bold sm:text-5xl md:text-6xl">
+              SkyTrack Aviation Academy
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-200 sm:text-xl">
+              Pilot Training and Progress Tracking System
+            </p>
+
+            <p className="mx-auto mt-3 max-w-xl text-sm text-gray-300 sm:text-base">
+              Explore training programs, register pilots, and
+              track aviation training progress.
+            </p>
+
+            <Link
+              href="/backend"
+              className="mt-7 inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+            >
+              Explore Training Programs
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* About Section */}
+      <section className="mx-auto max-w-6xl px-5 py-14">
+
+        <div className="text-center">
+
+          <h2 className="text-3xl font-bold text-blue-950">
+            Your Journey to the Skies
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+            SkyTrack provides a simple platform for exploring
+            pilot training programs and managing pilot training
+            information.
           </p>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+
+        {/* Three Features */}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+
+          <div className="rounded-xl bg-white p-6 text-center shadow-md">
+
+            <div className="text-4xl">
+              ✈️
+            </div>
+
+            <h3 className="mt-4 text-xl font-bold text-blue-900">
+              Pilot Training
+            </h3>
+
+            <p className="mt-2 text-gray-600">
+              Explore different aviation training programs
+              designed for aspiring pilots.
+            </p>
+
+          </div>
+
+
+          <div className="rounded-xl bg-white p-6 text-center shadow-md">
+
+            <div className="text-4xl">
+              📊
+            </div>
+
+            <h3 className="mt-4 text-xl font-bold text-blue-900">
+              Progress Tracking
+            </h3>
+
+            <p className="mt-2 text-gray-600">
+              Register pilots and track their training
+              progress through the system.
+            </p>
+
+          </div>
+
+
+          <div className="rounded-xl bg-white p-6 text-center shadow-md">
+
+            <div className="text-4xl">
+              🧑‍✈️
+            </div>
+
+            <h3 className="mt-4 text-xl font-bold text-blue-900">
+              Pilot Management
+            </h3>
+
+            <p className="mt-2 text-gray-600">
+              Maintain pilot information through a simple
+              and responsive interface.
+            </p>
+
+          </div>
+
         </div>
-      </main>
-    </div>
+
+      </section>
+
+
+      {/* Backend / Frontend Section */}
+      <section className="bg-blue-950 px-5 py-14">
+
+        <div className="mx-auto max-w-6xl">
+
+          <h2 className="text-center text-3xl font-bold text-white">
+            Explore SkyTrack
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-2xl text-center text-blue-200">
+            See how the application handles training data
+            and pilot registration.
+          </p>
+
+
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+
+
+            {/* Backend Card */}
+            <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
+
+              <img
+                src="/images/pilot trainee aircraft1.jpg"
+                alt="Pilot training"
+                className="h-56 w-full object-cover"
+              />
+
+              <div className="p-6">
+
+                <h3 className="text-2xl font-bold text-blue-900">
+                  Training Programs
+                </h3>
+
+                <p className="mt-3 text-gray-600">
+                  Explore Private Pilot, Commercial Pilot,
+                  Flight Instructor, and Instrument Rating
+                  programs.
+                </p>
+
+                <Link
+                  href="/backend"
+                  className="mt-5 inline-block rounded-lg bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800"
+                >
+                  View Programs
+                </Link>
+
+              </div>
+
+            </div>
+
+
+            {/* Frontend Card */}
+            <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
+
+              <img
+                src="/images/runway.jpg"
+                alt="Pilot training and cockpit"
+                className="h-56 w-full object-cover"
+              />
+
+              <div className="p-6">
+
+                <h3 className="text-2xl font-bold text-green-700">
+                  Pilot Registration
+                </h3>
+
+                <p className="mt-3 text-gray-600">
+                  Register pilots and enter their course and
+                  training progress through an interactive form.
+                </p>
+
+                <Link
+                  href="/frontend"
+                  className="mt-5 inline-block rounded-lg bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700"
+                >
+                  Register Pilot
+                </Link>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* Footer */}
+      <footer className="bg-gray-950 px-5 py-6 text-center text-gray-400">
+
+        <p>
+          © 2026 SkyTrack Aviation Academy
+        </p>
+
+        <p className="mt-1 text-sm">
+          Pilot Training & Progress Tracking System
+        </p>
+
+      </footer>
+
+    </main>
   );
 }
