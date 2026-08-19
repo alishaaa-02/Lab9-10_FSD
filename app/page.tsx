@@ -223,7 +223,7 @@ export default function Home() {
             <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
 
               <img
-                src="/images/runway.jpg"
+                src="/images/simulator.jpg"
                 alt="Pilot training and cockpit"
                 className="h-56 w-full object-cover"
               />

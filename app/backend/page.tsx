@@ -1,6 +1,6 @@
 async function getPrograms() {
   const response = await fetch(
-    "http://localhost:3000/api/programs"
+    "http://localhost:3001/api/programs"
   );
 
   if (!response.ok) {
